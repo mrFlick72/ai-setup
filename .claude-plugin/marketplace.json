@@ -1,0 +1,12 @@
+{
+  "name": "mrflick72",
+  "description": "Personal AI setup shared across projects",
+  "owner": { "name": "mrFlick72" },
+  "plugins": [
+    {
+      "name": "ai-setup",
+      "source": "./",
+      "description": "Personal skills and hooks shared across projects"
+    }
+  ]
+}
