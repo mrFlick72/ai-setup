@@ -66,6 +66,7 @@ Then read the reference for the language, for names and wiring:
 - **Business rules live in the domain**, so every entry point gets them. An ownership check belongs in the use case; a database condition can back it up against races but does not replace it.
 - **Endpoints translate.** They parse input, call the domain, and map results and domain errors to HTTP.
 - **A use case exists when there is something to decide.** With a rule, an ownership check, an event or several ports to coordinate, the endpoint calls a use case. For plain reads or CRUD with none of these, the endpoint calls the port directly. Listing the current user's own records is a plain read; checking who owns a record before changing it is an ownership check.
+- **A failed event publish does not fail the use case.** Save first, then publish. If publishing fails, the use case logs the error with the id of the saved record and returns success. It does not roll back the save or return the error to the endpoint.
 
 ## 4. Test by layer
 
