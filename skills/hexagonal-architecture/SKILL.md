@@ -18,7 +18,8 @@ Count the domains: areas with their own model and language that could be underst
 ```
 domain/                  # with several features: domain/<feature>/
 adapter/<technology>/    # with several features: adapter/<feature>/<technology>/
-web/
+api/                     # endpoints called by programs
+web/                     # endpoints that serve web pages
 config/                  # wiring
 ```
 
@@ -40,6 +41,8 @@ keys/
 
 A domain may import another domain's `domain` package, never its `adapter`, `api` or `web`.
 
+Create `api` and `web` only when the application has endpoints of that kind.
+
 Then read the reference for the language, for names and wiring:
 [Go](references/go.md), [Kotlin](references/kotlin.md), [Python](references/python.md). For any other language, apply this file with that language's naming conventions.
 
@@ -53,7 +56,8 @@ Then read the reference for the language, for names and wiring:
 | Implementation of a port | `adapter/<technology>`, named technology first: `DynamoDbLoanRepository` in `adapter/dynamodb` |
 | Cache | A decorator that implements the same port and wraps the real adapter |
 | Adapter combining several technologies | Directly in `adapter`, delegating to one adapter per technology |
-| HTTP endpoint | `api` or `web`, beside `domain` and `adapter`, not inside `adapter` |
+| Endpoint called by programs, including a single-page app: REST, GraphQL | `api`, beside `domain` and `adapter`, not inside `adapter` |
+| Endpoint that serves web pages to a browser, such as a Spring MVC `@Controller` returning a view | `web`, beside `domain` and `adapter`, not inside `adapter` |
 | Request and response types | With the endpoint, called representations, with converters to and from the domain model |
 | Scheduled job or message listener | The trigger is in `adapter/<technology>`; the work it starts is a use case |
 | Object creation, configuration values, choice of adapter | Wiring |

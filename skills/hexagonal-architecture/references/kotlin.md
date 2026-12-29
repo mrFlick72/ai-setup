@@ -9,7 +9,7 @@ account/
   domain/signup/                            # subpackage for a larger flow
   adapter/jdbc/JdbcAccountRepository.kt
   adapter/CachedAccountRepository.kt        # decorator
-  api/AccountEndPoint.kt                    # JSON over HTTP
+  api/AccountEndPoint.kt                    # REST
   web/SignUpController.kt                   # server-rendered pages
 keys/
   KeyConfig.kt
@@ -18,7 +18,7 @@ keys/
   adapter/java/JavaSecurityKeyGenerator.kt
 ```
 
-- `api` holds REST endpoints, named `<Name>EndPoint`. `web` holds MVC controllers that render pages, named `<Name>Controller`. Create only the ones the domain needs.
+- `api` holds `@RestController` classes and GraphQL endpoints, named `<Name>EndPoint`. `web` holds MVC `@Controller` classes that serve pages, named `<Name>Controller`.
 - Each domain has its own `@Configuration(proxyBeanMethods = false)` class in the root of its package, with `@Bean` functions for its use cases and adapters. The shared `config` package is only for cross-cutting setup such as security.
 - Use cases are plain classes with constructor parameters and an `execute` function. They have no Spring annotations; `@Bean` functions create them.
 - The endpoint takes `Authentication` or the JWT, extracts the user name, and passes that value to the use case.
