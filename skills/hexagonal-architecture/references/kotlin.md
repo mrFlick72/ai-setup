@@ -20,7 +20,7 @@ keys/
 
 - `api` holds `@RestController` classes and GraphQL endpoints, named `<Name>EndPoint`. `web` holds MVC `@Controller` classes that serve pages, named `<Name>Controller`.
 - Each domain has its own `@Configuration(proxyBeanMethods = false)` class in the root of its package, with `@Bean` functions for its use cases and adapters. The shared `config` package is only for cross-cutting setup such as security.
-- Use cases are plain classes with constructor parameters and an `execute` function. They have no Spring annotations; `@Bean` functions create them.
+- Use cases are plain classes with constructor parameters and an `execute` function. By default `@Bean` functions create them. The Spring annotations listed as an accepted exception in [SKILL.md](../SKILL.md) are allowed on domain classes; a class found by component scanning is not declared as a `@Bean` too.
 - The endpoint takes `Authentication` or the JWT, extracts the user name, and passes that value to the use case.
 - Write a decorator with delegation, overriding only what it changes:
 

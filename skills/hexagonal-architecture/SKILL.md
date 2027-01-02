@@ -66,6 +66,7 @@ Then read the reference for the language, for names and wiring:
 
 - **Dependencies point inward.** `adapter`, `api` and `web` import `domain`. `domain` imports none of them. Only wiring knows every side.
 - **The domain has no web, database, messaging or vendor types.** The standard library and the project's own logging library are allowed.
+  - **Accepted exception for Spring Boot applications, in Java or Kotlin:** classes in `domain` may use `@Transactional`, `@Service`, `@Repository`, `@Component` and `@ConfigurationProperties`. They are metadata: the class still works, and is still unit tested, without Spring. The list is closed: every other Spring type stays out of the domain. The annotations do not move anything either: the implementation of a port still belongs in `adapter/<technology>`, also when it is a `@Repository`.
 - **The current user enters the domain as a parameter or through a port** such as `UserNameResolver`. The domain never reads it from a request, a session, a token or a security framework.
 - **Business rules live in the domain**, so every entry point gets them. An ownership check belongs in the use case; a database condition can back it up against races but does not replace it.
 - **Endpoints translate.** They parse input, call the domain, and map results and domain errors to HTTP.
@@ -80,4 +81,4 @@ Then read the reference for the language, for names and wiring:
 
 ## Existing code that breaks a rule
 
-Write new code by the rules, even next to code that breaks them. If the usual file already imports a framework into the domain, put the new use case in its own module. Report the violation you found and leave that code unchanged unless asked to fix it.
+Write new code by the rules, even next to code that breaks them. If the usual file already imports a framework into the domain, beyond the exception above, put the new use case in its own module. Report the violation you found and leave that code unchanged unless asked to fix it.
